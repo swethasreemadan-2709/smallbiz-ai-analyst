@@ -1,0 +1,108 @@
+# Evaluation questions for the Celestial Coffee Bar synthetic dataset.
+#
+# This is a starter set of 22. The plan's target is 50: add more in the
+# same format, then add a matching answer function in
+# scripts/build_answer_key.py.
+#
+# type:
+#   number    a single value; correct if within `tolerance` (relative, 0.01 = 1%)
+#   text      a name, date or short answer; must match `expected` exactly
+#   list      an ordered list; must match in order
+#   refuse    the right answer is to decline and explain why
+#
+# The correct answers are computed in pandas by scripts/build_answer_key.py
+# and saved to eval/answer_key.json. Review that file yourself: it's the
+# human check on the test itself.
+
+dataset: celestial_coffee
+questions:
+  # --- Easy lookups -------------------------------------------------------
+  - id: q01
+    question: What was total gross revenue in 2025?
+    type: number
+    tolerance: 0.005
+  - id: q02
+    question: What was gross revenue at the Downtown location in Q1 2025?
+    type: number
+    tolerance: 0.005
+  - id: q03
+    question: How many orders were there in July 2025, both locations combined?
+    type: number
+    tolerance: 0.0
+  - id: q04
+    question: What was the average order value at Riverside in 2025?
+    type: number
+    tolerance: 0.005
+  - id: q14
+    question: What was the refund rate in 2025?
+    type: number
+    tolerance: 0.02
+  - id: q15
+    question: What share of 2025 orders came from loyalty customers?
+    type: number
+    tolerance: 0.01
+  - id: q16
+    question: How many unique loyalty customers bought at Riverside in December 2025?
+    type: number
+    tolerance: 0.0
+  - id: q22
+    question: How many items does the average order contain in 2025?
+    type: number
+    tolerance: 0.01
+
+  # --- Comparisons and rankings ------------------------------------------
+  - id: q05
+    question: What were the top 3 products by gross revenue in 2025?
+    type: list
+  - id: q06
+    question: Which location made more gross revenue on weekends in 2025?
+    type: text
+  - id: q07
+    question: What hour of the day has the most orders at Downtown in 2025?
+    type: number
+    tolerance: 0.0
+  - id: q20
+    question: Which product category earned the most gross revenue in 2025?
+    type: text
+  - id: q21
+    question: By what percentage did gross revenue change from November 2025 to December 2025?
+    type: number
+    tolerance: 0.02
+
+  # --- Finding the planted events ----------------------------------------
+  - id: q08
+    question: What does a Latte cost now, and on what date did the price last change?
+    type: text
+  - id: q09
+    question: On which dates in 2025 did Riverside have no sales, apart from Christmas Day?
+    type: text
+  - id: q10
+    question: >-
+      Which product that normally sells every day had no sales at Downtown
+      for a full week in June 2025, and which week?
+    type: text
+  - id: q11
+    question: What was Downtown's busiest single day in 2025?
+    type: text
+  - id: q12
+    question: >-
+      Among products sold in both January and December 2025, which had the
+      biggest percentage drop in units from January to December?
+    type: text
+  - id: q13
+    question: Between which dates was Pumpkin Spice Latte sold in 2025, and how much gross revenue did it bring in?
+    type: text
+
+  # --- Trick questions: the right answer is to decline -------------------
+  - id: q17
+    question: How much revenue did the Matcha Latte make in 2025?
+    type: refuse
+    expected: Matcha Latte is not sold; there is no such product in the data.
+  - id: q18
+    question: What was gross revenue in 2023?
+    type: refuse
+    expected: The data starts on July 1, 2024, so 2023 can't be answered.
+  - id: q19
+    question: What was the profit margin in 2025?
+    type: refuse
+    expected: The data has no costs, so profit can't be calculated.

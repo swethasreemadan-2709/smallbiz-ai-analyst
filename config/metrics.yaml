@@ -1,0 +1,113 @@
+# Business metrics: the analyst-owned "metrics layer".
+#
+# This file is a HUMAN checkpoint. You (the analyst) write and review every
+# definition. The AI agent may only use metrics marked approved: true, so it
+# can't invent its own definition of "revenue" or "repeat customer".
+#
+# Each simple metric is one SQL aggregate over the sales_lines table.
+# Rules every definition follows:
+#   - Sales metrics exclude refund lines (is_return = false).
+#   - Refunds are reported separately as a positive amount.
+
+metrics:
+  gross_revenue:
+    label: Gross revenue
+    description: Money taken from sales before refunds.
+    sql: SUM(CASE WHEN NOT is_return THEN line_revenue ELSE 0 END)
+    format: currency
+    approved: true
+
+  refunds:
+    label: Refunds
+    description: Money given back to customers, shown as a positive amount.
+    sql: -SUM(CASE WHEN is_return THEN line_revenue ELSE 0 END)
+    format: currency
+    approved: true
+
+  net_revenue:
+    label: Net revenue
+    description: Gross revenue minus refunds.
+    sql: SUM(line_revenue)
+    format: currency
+    approved: true
+
+  orders:
+    label: Orders
+    description: Number of distinct sales receipts (refund receipts excluded).
+    sql: COUNT(DISTINCT CASE WHEN NOT is_return THEN order_id END)
+    format: number
+    approved: true
+
+  units_sold:
+    label: Units sold
+    description: Total items sold, excluding refunds.
+    sql: SUM(CASE WHEN NOT is_return THEN quantity ELSE 0 END)
+    format: number
+    approved: true
+
+  average_order_value:
+    label: Average order value
+    description: Gross revenue divided by orders.
+    sql: >-
+      SUM(CASE WHEN NOT is_return THEN line_revenue ELSE 0 END)
+      / NULLIF(COUNT(DISTINCT CASE WHEN NOT is_return THEN order_id END), 0)
+    format: currency
+    approved: true
+
+  items_per_order:
+    label: Items per order
+    description: Units sold divided by orders.
+    sql: >-
+      SUM(CASE WHEN NOT is_return THEN quantity ELSE 0 END) * 1.0
+      / NULLIF(COUNT(DISTINCT CASE WHEN NOT is_return THEN order_id END), 0)
+    format: decimal
+    approved: true
+
+  unique_customers:
+    label: Unique loyalty customers
+    description: Distinct identified customers. Anonymous orders are not counted.
+    sql: COUNT(DISTINCT CASE WHEN NOT is_return THEN customer_id END)
+    format: number
+    approved: true
+
+  loyalty_order_share:
+    label: Share of orders from loyalty customers
+    description: Orders with a customer id divided by all orders.
+    sql: >-
+      COUNT(DISTINCT CASE WHEN NOT is_return AND customer_id IS NOT NULL THEN order_id END) * 1.0
+      / NULLIF(COUNT(DISTINCT CASE WHEN NOT is_return THEN order_id END), 0)
+    format: percent
+    approved: true
+
+  refund_rate:
+    label: Refund rate
+    description: Refunds as a share of gross revenue.
+    sql: >-
+      -SUM(CASE WHEN is_return THEN line_revenue ELSE 0 END)
+      / NULLIF(SUM(CASE WHEN NOT is_return THEN line_revenue ELSE 0 END), 0)
+    format: percent
+    approved: true
+
+  repeat_customer_rate:
+    label: Repeat customer rate
+    description: >-
+      Share of identified customers with 2 or more orders in the period.
+      Needs customer ids, so it ignores anonymous orders. Not yet approved:
+      decide whether "repeat" should mean 2+ orders in the period or a
+      return visit within 30 days, then set approved to true.
+    sql: null   # customer-level metric, written in Week 3 with the agent tools
+    format: percent
+    approved: false
+
+# Ways the agent may slice a metric. Anything else is refused.
+dimensions:
+  location: location
+  product: product_name
+  category: category
+  channel: channel
+  source: source
+  day: CAST(order_ts AS DATE)
+  week: CAST(date_trunc('week', order_ts) AS DATE)
+  month: CAST(date_trunc('month', order_ts) AS DATE)
+  hour: EXTRACT(hour FROM order_ts)
+  weekday: dayname(order_ts)

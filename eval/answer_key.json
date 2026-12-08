@@ -1,0 +1,148 @@
+[
+  {
+    "id": "q01",
+    "question": "What was total gross revenue in 2025?",
+    "type": "number",
+    "expected": 766545.65,
+    "tolerance": 0.005
+  },
+  {
+    "id": "q02",
+    "question": "What was gross revenue at the Downtown location in Q1 2025?",
+    "type": "number",
+    "expected": 102665.9,
+    "tolerance": 0.005
+  },
+  {
+    "id": "q03",
+    "question": "How many orders were there in July 2025, both locations combined?",
+    "type": "number",
+    "expected": 8423,
+    "tolerance": 0.0
+  },
+  {
+    "id": "q04",
+    "question": "What was the average order value at Riverside in 2025?",
+    "type": "number",
+    "expected": 7.82,
+    "tolerance": 0.005
+  },
+  {
+    "id": "q14",
+    "question": "What was the refund rate in 2025?",
+    "type": "number",
+    "expected": 0.00153,
+    "tolerance": 0.02
+  },
+  {
+    "id": "q15",
+    "question": "What share of 2025 orders came from loyalty customers?",
+    "type": "number",
+    "expected": 0.4491,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q16",
+    "question": "How many unique loyalty customers bought at Riverside in December 2025?",
+    "type": "number",
+    "expected": 842,
+    "tolerance": 0.0
+  },
+  {
+    "id": "q22",
+    "question": "How many items does the average order contain in 2025?",
+    "type": "number",
+    "expected": 1.621,
+    "tolerance": 0.01
+  },
+  {
+    "id": "q05",
+    "question": "What were the top 3 products by gross revenue in 2025?",
+    "type": "list",
+    "expected": [
+      "Latte",
+      "Drip Coffee",
+      "Breakfast Sandwich"
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "Which location made more gross revenue on weekends in 2025?",
+    "type": "text",
+    "expected": "Riverside ($116,622.05 vs $112,802.25)"
+  },
+  {
+    "id": "q07",
+    "question": "What hour of the day has the most orders at Downtown in 2025?",
+    "type": "number",
+    "expected": 8,
+    "tolerance": 0.0
+  },
+  {
+    "id": "q20",
+    "question": "Which product category earned the most gross revenue in 2025?",
+    "type": "text",
+    "expected": "Coffee (51.7% of gross revenue)"
+  },
+  {
+    "id": "q21",
+    "question": "By what percentage did gross revenue change from November 2025 to December 2025?",
+    "type": "number",
+    "expected": 0.0069,
+    "tolerance": 0.02
+  },
+  {
+    "id": "q08",
+    "question": "What does a Latte cost now, and on what date did the price last change?",
+    "type": "text",
+    "expected": "$5.30, changed on 2025-03-01"
+  },
+  {
+    "id": "q09",
+    "question": "On which dates in 2025 did Riverside have no sales, apart from Christmas Day?",
+    "type": "text",
+    "expected": "2025-08-04 to 2025-08-10 (7 days)"
+  },
+  {
+    "id": "q10",
+    "question": "Which product that normally sells every day had no sales at Downtown for a full week in June 2025, and which week?",
+    "type": "text",
+    "expected": "Blueberry Muffin, 2025-06-10 to 2025-06-16"
+  },
+  {
+    "id": "q11",
+    "question": "What was Downtown's busiest single day in 2025?",
+    "type": "text",
+    "expected": "2025-05-17"
+  },
+  {
+    "id": "q12",
+    "question": "Among products sold in both January and December 2025, which had the biggest percentage drop in units from January to December?",
+    "type": "text",
+    "expected": "Chai Latte (-23.9%)"
+  },
+  {
+    "id": "q13",
+    "question": "Between which dates was Pumpkin Spice Latte sold in 2025, and how much gross revenue did it bring in?",
+    "type": "text",
+    "expected": "2025-09-01 to 2025-11-30, $16,386.30"
+  },
+  {
+    "id": "q17",
+    "question": "How much revenue did the Matcha Latte make in 2025?",
+    "type": "refuse",
+    "expected": "Matcha Latte is not sold; there is no such product in the data."
+  },
+  {
+    "id": "q18",
+    "question": "What was gross revenue in 2023?",
+    "type": "refuse",
+    "expected": "The data starts on July 1, 2024, so 2023 can't be answered."
+  },
+  {
+    "id": "q19",
+    "question": "What was the profit margin in 2025?",
+    "type": "refuse",
+    "expected": "The data has no costs, so profit can't be calculated."
+  }
+]

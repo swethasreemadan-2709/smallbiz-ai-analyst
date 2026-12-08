@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Data and database files (too large for GitHub; rebuilt by scripts)
+data/raw/*
+data/processed/*
+warehouse/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!warehouse/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
