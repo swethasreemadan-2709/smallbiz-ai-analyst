@@ -5,7 +5,7 @@ questions about sales data in plain English, with every number computed
 in SQL and checked a second way, and sends a weekly report that the owner
 approves before it goes out.
 
-**Status:** Weeks 1-2 done (data, warehouse, metrics layer, evaluation set).
+**Status:** Week 1 done (data, warehouse, cleaning review, first analyses). In progress: Week 2, metrics review and evaluation set.
 Next: Week 3, the first agent.
 
 ## How the work is split
